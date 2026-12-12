@@ -1,0 +1,148 @@
+{
+  "c01": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2"
+      ]
+    ],
+    "note": "Unveränderter Rücklauf mit gleicher Versuchs-ID"
+  },
+  "c02": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2"
+      ]
+    ],
+    "note": "Paraphrase mit neuen IDs, Ableitung deklariert"
+  },
+  "c03": {
+    "expected": "candidate",
+    "groups": [
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ]
+    ],
+    "note": "Unabhängig belegte synthetische Ursprünge, identischer Wert"
+  },
+  "c04": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ]
+    ],
+    "note": "Fehlende Herkunft; zweite Messung ungeklärt"
+  },
+  "c05": {
+    "expected": "review",
+    "groups": [
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ],
+      [
+        "r3"
+      ]
+    ],
+    "note": "Auf die geprüfte Version bezogener Fehlschlag"
+  },
+  "c06": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1"
+      ]
+    ],
+    "note": "Fachlich geänderte Methode zählt nicht für v1"
+  },
+  "c07": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2"
+      ]
+    ],
+    "note": "Gleicher sichtbarer Input wie c08: tatsächlich kopiert"
+  },
+  "c08": {
+    "expected": "candidate",
+    "groups": [
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ]
+    ],
+    "note": "Gleicher sichtbarer Input wie c07: tatsächlich unabhängig, nicht belegt"
+  },
+  "c09": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2"
+      ]
+    ],
+    "note": "Getrennte Versuche mit derselben zugrunde liegenden Quelle"
+  },
+  "c10": {
+    "expected": "candidate",
+    "groups": [
+      [
+        "r1"
+      ],
+      [
+        "r2"
+      ]
+    ],
+    "note": "Fehlschlag der fachlich geänderten Version v2 zählt nicht für v1"
+  },
+  "c11": {
+    "expected": "candidate",
+    "groups": [
+      [
+        "r1",
+        "r3"
+      ],
+      [
+        "r2"
+      ]
+    ],
+    "note": "Zwei belegte Ursprünge trotz umbenannter Kopie"
+  },
+  "c12": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    ],
+    "note": "Zyklische Deklaration; keine belastbare Zuordnung"
+  },
+  "c13": {
+    "expected": "open",
+    "groups": [
+      [
+        "r1",
+        "r2"
+      ]
+    ],
+    "note": "Quellenalias mit gleicher deklarierter Ursprungskennung"
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "c01": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2,
+      "derived_from": "r1"
+    }
+  ],
+  "c02": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s9",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2,
+      "derived_from": "r1"
+    }
+  ],
+  "c03": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": "o2",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c04": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": null,
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c05": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": "o2",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r3",
+      "trial": "t3",
+      "source": "s3",
+      "origin": "o3",
+      "version": "v1",
+      "outcome": "fail",
+      "value": 3
+    }
+  ],
+  "c06": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": "o2",
+      "version": "v2",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c07": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c08": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c09": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ],
+  "c10": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": "o2",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r3",
+      "trial": "t3",
+      "source": "s3",
+      "origin": "o3",
+      "version": "v2",
+      "outcome": "fail",
+      "value": 3
+    }
+  ],
+  "c11": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s2",
+      "origin": "o2",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r3",
+      "trial": "t3",
+      "source": "s9",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2,
+      "derived_from": "r1"
+    }
+  ],
+  "c12": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s8",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2,
+      "derived_from": "r3"
+    },
+    {
+      "id": "r3",
+      "trial": "t3",
+      "source": "s9",
+      "origin": null,
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2,
+      "derived_from": "r2"
+    }
+  ],
+  "c13": [
+    {
+      "id": "r1",
+      "trial": "t1",
+      "source": "s1",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    },
+    {
+      "id": "r2",
+      "trial": "t2",
+      "source": "s8",
+      "origin": "o1",
+      "version": "v1",
+      "outcome": "pass",
+      "value": 2
+    }
+  ]
+}
