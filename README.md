@@ -22,3 +22,11 @@ A meldet einen Erfolg. B übernimmt den Bericht, C gibt ihn weiter und A erhält
 | review | Mindestens ein Fehlschlag liegt vor. |
 
 Die Schwelle ist eine Versuchseinstellung. Das ursprüngliche Regelwerk zur Inzucht ist nur teilweise rekonstruiert. Verschiedene Kennungen garantieren keine unabhängige Herkunft. Die Demo prüft weder Signaturen noch das Verhalten eines Sprachmodells. Ein Elternverweis steht ausschließlich für eine unveränderte Kopie. Geänderte Verfahren und Zusammenführungen sind noch offen.
+
+## E02 – Ist eine neue ID eine neue Beobachtung?
+
+```sh
+python3 measure_e02.py
+```
+
+Der lokale Versuch vergleicht Berichtzählung, E01, deklarierte Abstammung und einen entarteten Kontrollarm. [Versuchsplan](experiments/e02/PROTOKOLL.md) · [Ergebnis](FORSCHUNG.md) · [Vergleich mit Vorarbeiten](BESTAND.md).
