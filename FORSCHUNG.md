@@ -39,3 +39,28 @@ python3 measure_e02.py
 **Negativbefund.** c07 und c08 haben identischen sichtbaren Input. Eine Kopie mit neuen IDs und eine tatsächlich unabhängige Messung ohne geeigneten Herkunftsnachweis lassen sich nicht unterscheiden. Der Kandidatenarm hält folgerichtig beide offen und lässt damit auch eine echte unabhängige Messung ungenutzt. Benötigt wird ein belastbarer Verweis auf die ursprüngliche Beobachtung bzw. die getrennte Erhebung. Verschiedene deklarierte Ursprünge sind im Versuch synthetisch vorgegeben; die Implementierung erkennt keine erfundenen Quellen und prüft keine Semantik. Kein Modell wurde getestet, kein Verfahren freigegeben.
 
 **Nächster Schritt.** Ein zuerst fixierter Neustart-/Adapterwechsel-Test: Eine zurückgezogene Annahme bleibt im Journal sichtbar, erreicht aber nicht mehr den tatsächlichen nächsten Prüferinput. Vergleich mit Abruf ohne aktive Sicht, daneben eine unveränderte Kontrolle. Siehe [Bestandsaufnahme](BESTAND.md).
+
+## 13. Dezember 2026 · E03 · Freigegebene Revision nach Prozessneustart
+
+[Versuchsplan und Kriterien](experiments/e03/PROTOKOLL.md), synthetische Eingaben und Sollfälle wurden vor dem lokalen Lauf als eigener Commit fixiert.
+
+```sh
+python3 -m unittest -v
+python3 measure_e03.py
+```
+
+| Prüfpunkt | Ergebnis |
+| --- | --- |
+| Warme Prüfanfragen, JSON A und TSV B | 2/2 korrekt |
+| Je ein neu gestarteter Python-Prozess, A und B | 2/2 korrekt |
+| Negativkontrollen über beide Formate | 10/10 als falsch erkannt |
+| Audit vor und nach erneutem Öffnen | Alle vier Revisionen erhalten |
+| Gesamte lokale Testsuite | 12 bestanden |
+
+**Befund.** Beide lokalen Empfänger erhielten als Finanzierungsprämisse nur die bestätigte Korrektur p2. Die unverwandte Prämisse u1, die Quelltexte und die jeweilige Methodenversion blieben erhalten. Der alte Stand p1 und der jüngere, nicht bestätigte Entwurf p3 blieben im Audit, aber außerhalb der tatsächlichen Prüfanfrage. Beim erneuten Start wurde dasselbe SQLite-Journal gelesen, nicht die alte Prüfanfrage wiederverwendet.
+
+**Negativbefund.** „Neueste Zeile“ lieferte in beiden Formaten p3 statt p2. Ungefilterter Abruf, leere Eingabe, Entwurf im Nebenfeld und Wiederverwendung einer alten aufgezeichneten Anfrage wurden ebenfalls erkannt. Eine korrekte Prämissenliste allein hätte das unerlaubte Nebenfeld nicht entdeckt. Eine nachträgliche Bestätigung eines Entwurfs mit altem Vorgänger wurde in einem gesonderten Test zurückgewiesen.
+
+**Grenze.** Lokaler Test mit zwei Formaten, kein LLM, keine semantische Messung. Die alte Anfrage wurde absichtlich wiedergegeben; ein Produktivcache wurde nicht implementiert oder getestet. Die Bestätigung ist eine explizite Schnittstelle für einen vertrauenswürdigen lokalen Aufrufer, keine geprüfte Rollenberechtigung. Reiner Widerruf ohne Ersatz und abhängige Entscheidungen sind noch nicht implementiert. Die PERSIST-Kategorie „active“ wurde absichtlich nicht als Freigabeliste übernommen: Sie umfasst auch Vorschläge und bestrittene Positionen.
+
+**Nächster Versuch.** Getrennte Methodenversionen an einem durchgespielten Transferprotokoll prüfen: Angebot, Übernahme als Vorschlag, eigener Versuch, Ablehnung oder Bestätigung und Rückmeldung. Ein abgelehnter Vorschlag und eine zurückkehrende Kopie dürfen weder die freigegebene Methode ersetzen noch als unabhängige Bestätigung zählen. Auswahl und Aktivierung getrennt lassen.

@@ -30,3 +30,11 @@ python3 measure_e02.py
 ```
 
 Der lokale Versuch vergleicht Berichtzählung, E01, deklarierte Abstammung und einen entarteten Kontrollarm. [Versuchsplan](experiments/e02/PROTOKOLL.md) · [Ergebnis](FORSCHUNG.md) · [Vergleich mit Vorarbeiten](BESTAND.md).
+
+## E03 – Welche Revision erreicht den nächsten Prüfer?
+
+```sh
+python3 measure_e03.py
+```
+
+Lokal und ohne Modell: bestätigte Korrektur und unabhängige Kontrolle über neuen Prozess und Adapterwechsel prüfen. Die komplette Revisionshistorie bleibt separat abrufbar. [Versuchsplan](experiments/e03/PROTOKOLL.md) · [Ergebnis](FORSCHUNG.md).
