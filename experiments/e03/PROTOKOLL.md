@@ -1,0 +1,9 @@
+# E03 – Freigegebene Korrektur über Neustart und Adapterwechsel
+
+**Hypothese.** Der unveränderte Quellbeleg und die freigegebene Revision p2 (Finanzierungsbedingung) erreichen zusammen mit u1 den nächsten lokalen Prüfer. Weder p1 noch der jüngere, unbestätigte Entwurf p3 gelangen in die Prüfanfrage. Das Journal enthält weiterhin alle Revisionen, und die Methodenversionen bleiben nachvollziehbar.
+
+**Gegenhypothese.** Das Journal allein genügt nicht: ein ungefilterter Abruf, die jüngste Zeile, ein alter Snapshot, leere Eingabe oder ein Nebenfeld könnte zum falschen Prüferinput führen. Alternativ tritt der Fehler erst beim Adapterwechsel oder Prozessneustart auf.
+
+**Aufbau.** Dieselbe synthetische, vorab fixierte Historie. Warmer Lauf: vor Korrektur Adapter A, nach Korrektur A und B bei offener SQLite-Verbindung. Kalt: je eigener neuer Python-Prozess für A und B, derselbe persistierte Zustand. A nutzt JSON, B TSV. Lokale Empfänger zeichnen den gesamten Payload auf. Historie, Quellen und Methoden sind getrennt. Prüfe genaue IDs, Wortlaut, Herkunft und Methodenversion sowie die vollständige Payload-Struktur. Künstliche Kontrollen (für beide Formate): jüngste Zeile, alles abrufen, leer, Entwurf im Nebenfeld trotz korrekter aktiver Auswahl, Wiedergabe der vor der Korrektur tatsächlich aufgezeichneten Anfrage. Getrennt prüfen, dass u1 unverändert bleibt.
+
+**Messgrößen und Abbruch.** 4/4 korrekte Prüfanfragen nach der Korrektur, 10/10 verworfene Kontrollanfragen, genaue Audit-Reihenfolge und kein Verlust der Positivkontrolle. Hashabweichung, Prozessfehler, unzulässiger Payload, fehlendes Audit oder eine akzeptierte Negativkontrolle lassen den Versuch scheitern: Originalbefund dokumentieren. Getestet werden Prozessneustart und Eingabegrenze, nicht Maschinenneustart, Rollenberechtigung, semantisches Urteil, Produktionscache oder Lernwirkung.

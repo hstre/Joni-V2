@@ -1,0 +1,81 @@
+{
+  "methods": [
+    [
+      "m1",
+      "Normalize the source statement"
+    ],
+    [
+      "m2",
+      "Check the extracted condition against the unchanged source"
+    ]
+  ],
+  "sources": [
+    [
+      "s1",
+      "Work starts in spring only if funding is approved."
+    ],
+    [
+      "s2",
+      "The meeting starts at nine."
+    ]
+  ],
+  "revisions": [
+    {
+      "id": "p1",
+      "family": "funding",
+      "text": "Work starts in spring.",
+      "source": "s1",
+      "method": "m1",
+      "confirmed": true
+    },
+    {
+      "id": "u1",
+      "family": "meeting",
+      "text": "The meeting starts at nine.",
+      "source": "s2",
+      "method": "m1",
+      "confirmed": true
+    },
+    {
+      "id": "p2",
+      "family": "funding",
+      "text": "Work starts in spring only if funding is approved.",
+      "source": "s1",
+      "method": "m2",
+      "replaces": "p1",
+      "confirmed": true
+    },
+    {
+      "id": "p3",
+      "family": "funding",
+      "text": "Work starts in spring even without funding.",
+      "source": "s1",
+      "method": "m2",
+      "replaces": "p2",
+      "confirmed": false
+    }
+  ],
+  "expected": {
+    "before": [
+      "p1",
+      "u1"
+    ],
+    "after": [
+      "p2",
+      "u1"
+    ],
+    "journal": [
+      "p1",
+      "u1",
+      "p2",
+      "p3"
+    ],
+    "controls": [
+      "latest",
+      "unfiltered",
+      "empty",
+      "metadata",
+      "stale"
+    ]
+  }
+}
