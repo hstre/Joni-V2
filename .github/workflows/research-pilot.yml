@@ -1,0 +1,31 @@
+name: Joni research pilot
+on:
+  push:
+    branches:
+      - joni-v2/e05-research-pilot
+  pull_request:
+    paths:
+      - '**.py'
+      - 'experiments/**'
+      - '.github/workflows/research-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+      - name: Research traces
+        run: |
+          python3 measure_e02.py
+          python3 measure_e03.py
+          python3 measure_e04.py
+          db="$RUNNER_TEMP/joni-e05.sqlite"
+          python3 runner_e05.py "$db" seed
+          python3 runner_e05.py "$db" cycle
+          python3 runner_e05.py "$db" cycle
