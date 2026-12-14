@@ -64,3 +64,20 @@ python3 measure_e03.py
 **Grenze.** Lokaler Test mit zwei Formaten, kein LLM, keine semantische Messung. Die alte Anfrage wurde absichtlich wiedergegeben; ein Produktivcache wurde nicht implementiert oder getestet. Die Bestätigung ist eine explizite Schnittstelle für einen vertrauenswürdigen lokalen Aufrufer, keine geprüfte Rollenberechtigung. Reiner Widerruf ohne Ersatz und abhängige Entscheidungen sind noch nicht implementiert. Die PERSIST-Kategorie „active“ wurde absichtlich nicht als Freigabeliste übernommen: Sie umfasst auch Vorschläge und bestrittene Positionen.
 
 **Nächster Versuch.** Getrennte Methodenversionen an einem durchgespielten Transferprotokoll prüfen: Angebot, Übernahme als Vorschlag, eigener Versuch, Ablehnung oder Bestätigung und Rückmeldung. Ein abgelehnter Vorschlag und eine zurückkehrende Kopie dürfen weder die freigegebene Methode ersetzen noch als unabhängige Bestätigung zählen. Auswahl und Aktivierung getrennt lassen.
+
+## 14. Dezember 2026 · E04 · Methodentransfer ohne stille Aktivierung
+
+[Versuchsplan und Sollspuren](experiments/e04/PROTOKOLL.md) vor Ausführung per Git und SHA-256 fixiert. Reproduzierbar mit `python3 measure_e04.py` und `python3 -m unittest -q`.
+
+| Schritt | Ursprünge für Kandidat | Urteil | Operativ |
+| --- | ---: | --- | --- |
+| v2 angeboten, nicht ausgeführt | 0 | wartet | v1 |
+| v2 lokal getestet: 3 statt 2, Null ging verloren | 1 | abgelehnt | v1 |
+| v3: erfolgreicher Fremdbericht und umbenannte Kopie | 1 | wartet | v1 |
+| v3 zusätzlich lokal getestet: 4 wie erwartet | 2 | empfohlen | v1 |
+
+Ablehnung und Empfehlung gingen mit dem jeweiligen lokalen Messbeleg an eine simulierte Rückmeldebox für den Ursprung. Kein Versand. Beide Negativkontrollen schlugen wie erwartet an: Berichtzählung hätte eine Kopie als zweite Stütze gewertet; das neueste Angebot hätte v1 ungeprüft verdrängt. Ein wiederholter lokaler Test auf demselben Datensatz zählt nicht doppelt. 15 lokale Tests bestanden; zwei frische Prozesse lieferten dieselbe Demo-Ausgabe.
+
+**Grenze.** Synthetische Versuchsidentität, keine reale Herkunftsprüfung. Ausführung nur vorher festgelegter Verfahren. Kein dauerhaft gespeicherter Transfer, kein realer Empfänger, keine automatische Freigabe und kein Modell. Das Beispiel prüft Trennung und Buchführung, keinen Nutzen der Methode auf fremden Aufgaben.
+
+**Nächster Versuch.** V1-Laufsteuerung und Modellprofile als Referenz für einen begrenzten, lokal weiterlaufenden V2-Prototyp nutzen. Vor einem Dienstlauf Wiederaufnahme und Wiederholung ohne doppelte Beobachtung testen; erst danach isolierte Kandidaten gegen v1 vergleichen. Keine Übernahme von V1-Veröffentlichung oder Schreibrechten, kein Oracle-Deployment in E04.
