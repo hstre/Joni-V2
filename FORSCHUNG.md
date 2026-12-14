@@ -81,3 +81,11 @@ Ablehnung und Empfehlung gingen mit dem jeweiligen lokalen Messbeleg an eine sim
 **Grenze.** Synthetische Versuchsidentität, keine reale Herkunftsprüfung. Ausführung nur vorher festgelegter Verfahren. Kein dauerhaft gespeicherter Transfer, kein realer Empfänger, keine automatische Freigabe und kein Modell. Das Beispiel prüft Trennung und Buchführung, keinen Nutzen der Methode auf fremden Aufgaben.
 
 **Nächster Versuch.** V1-Laufsteuerung und Modellprofile als Referenz für einen begrenzten, lokal weiterlaufenden V2-Prototyp nutzen. Vor einem Dienstlauf Wiederaufnahme und Wiederholung ohne doppelte Beobachtung testen; erst danach isolierte Kandidaten gegen v1 vergleichen. Keine Übernahme von V1-Veröffentlichung oder Schreibrechten, kein Oracle-Deployment in E04.
+
+## 14. Dezember 2026 · E05 · Prüfbefund als Eingabe der nächsten Entscheidung
+
+[Versuchsplan](experiments/e05/PROTOKOLL.md) vor Ausführung festgeschrieben. Joni 1 hatte bereits Laufsteuerung, Journal, getrennte Modellprofile und Methodentests. Die späteren versiegelten Testereignisse änderten aber nicht die für die Aktivierung gelesenen alten Zähler. Außerdem blieben im dokumentierten Versuch viele Kandidaten mangels passender Testaufgabe ungetestet. Deshalb liest E05 Empfehlungen aus genau den gespeicherten Befunden und zeigt nicht testbare Kandidaten ausdrücklich an.
+
+Lokaler Befund: Ein absichtlicher Prozessabbruch vor dem Commit hinterließ keinen halben Befund. Nach Neustart führten die beiden passenden Versuche zu Ablehnung (3 statt 2) bzw. Empfehlung (4 wie erwartet); ein Kandidat ohne passendes Verfahren blieb blockiert. Ein neuer Auftragsname für denselben Versuch und ein weiterer Neustart erzeugten keine Beobachtung. Unpassende Methodenversionen wurden nicht ausgeführt. Die operative Methode blieb v1. 16 lokale Tests bestanden.
+
+Der Actions-Pilot führt die Tests und diese synthetischen Zyklen in einer temporären Datenbank aus. Kein Modell, keine selbst gewählten externen Aktionen, kein Schreibzugriff auf GitHub und keine Freigabe. Nicht geprüft: Langzeitbetrieb, persistenter Zustand zwischen Actions-Jobs, oder der Nutzen auf realen Aufgaben. Noch kein Ersatz für V1s vollständigen Forschungsbetrieb.
