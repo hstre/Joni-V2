@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - joni-v2/e05-research-pilot
+      - joni-v2/e06-job-handoff
   pull_request:
     paths:
       - '**.py'
@@ -29,3 +30,34 @@ jobs:
           python3 runner_e05.py "$db" seed
           python3 runner_e05.py "$db" cycle
           python3 runner_e05.py "$db" cycle
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Measure only v2 and close snapshot
+        run: |
+          python3 runner_e06.py produce "$RUNNER_TEMP/ledger" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: e06-produce-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ledger/
+          if-no-files-found: error
+          retention-days: 7
+  consume:
+    needs: produce
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: e06-produce-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ledger
+      - name: Check predecessor before running v3
+        run: |
+          python3 runner_e06.py consume "$RUNNER_TEMP/ledger" "$RUNNER_TEMP/continued.sqlite" --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT" --revision "$GITHUB_SHA"
