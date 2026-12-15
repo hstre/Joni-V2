@@ -9,21 +9,27 @@ import sqlite3
 from transfer_e04 import DATASETS, METHODS
 
 
-def run(db, steps, crash=False):
+def run(db, steps, crash=False, *, quarantine=False):
     for _ in range(steps):
         with db:
             db.execute("BEGIN IMMEDIATE")
             item = db.execute("""
-                SELECT q.version,q.dataset FROM queue q LEFT JOIN observations o
+                SELECT q.seq,q.version,q.dataset FROM queue q LEFT JOIN observations o
                 USING (version,dataset) WHERE q.dataset IS NOT NULL AND o.version IS NULL
+                """ + ("AND q.seq NOT IN (SELECT seq FROM quarantined) " if quarantine else "") + """
                 ORDER BY q.seq LIMIT 1
             """).fetchone()
             if item is None:
                 break
-            version, dataset = item
-            supported_version, values, expected = DATASETS[dataset]
-            if version != supported_version:
-                raise ValueError("fixture does not match method version")
+            seq, version, dataset = item
+            fixture = DATASETS.get(dataset)
+            if fixture is None or fixture[0] != version or version not in METHODS:
+                if not quarantine:
+                    raise ValueError("fixture does not match method version")
+                db.execute("INSERT INTO quarantined VALUES (?,?)",
+                           (seq, "fixture does not match method version"))
+                continue
+            _, values, expected = fixture
             xs = METHODS[version](values)
             value = Fraction(sum(xs), len(xs))
             db.execute("INSERT INTO observations VALUES (?,?,?,?)",
@@ -47,6 +53,16 @@ def state(db):
     return {"operative":"v1","decisions":dict(decisions),"observations":observations}
 
 
+def initialize(db):
+    db.executescript("""
+      CREATE TABLE IF NOT EXISTS queue(seq INTEGER PRIMARY KEY,
+        job TEXT NOT NULL UNIQUE, version TEXT NOT NULL, dataset TEXT);
+      CREATE TABLE IF NOT EXISTS observations(version TEXT NOT NULL, dataset TEXT NOT NULL,
+        value TEXT NOT NULL, outcome TEXT NOT NULL CHECK(outcome IN ('pass','fail')),
+        PRIMARY KEY(version,dataset));
+    """)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("database")
@@ -56,13 +72,7 @@ def main():
     args = parser.parse_args()
     with closing(sqlite3.connect(args.database)) as db:
         db.execute("PRAGMA foreign_keys=ON")
-        db.executescript("""
-          CREATE TABLE IF NOT EXISTS queue(seq INTEGER PRIMARY KEY,
-            job TEXT NOT NULL UNIQUE, version TEXT NOT NULL, dataset TEXT);
-          CREATE TABLE IF NOT EXISTS observations(version TEXT NOT NULL, dataset TEXT NOT NULL,
-            value TEXT NOT NULL, outcome TEXT NOT NULL CHECK(outcome IN ('pass','fail')),
-            PRIMARY KEY(version,dataset));
-        """)
+        initialize(db)
         if args.command == "seed":
             with db:
                 db.executemany("INSERT OR IGNORE INTO queue(job,version,dataset) VALUES (?,?,?)",

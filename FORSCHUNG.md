@@ -89,3 +89,22 @@ Ablehnung und Empfehlung gingen mit dem jeweiligen lokalen Messbeleg an eine sim
 Lokaler Befund: Ein absichtlicher Prozessabbruch vor dem Commit hinterließ keinen halben Befund. Nach Neustart führten die beiden passenden Versuche zu Ablehnung (3 statt 2) bzw. Empfehlung (4 wie erwartet); ein Kandidat ohne passendes Verfahren blieb blockiert. Ein neuer Auftragsname für denselben Versuch und ein weiterer Neustart erzeugten keine Beobachtung. Unpassende Methodenversionen wurden nicht ausgeführt. Die operative Methode blieb v1. 16 lokale Tests bestanden.
 
 Der Actions-Pilot führt die Tests und diese synthetischen Zyklen in einer temporären Datenbank aus. Kein Modell, keine selbst gewählten externen Aktionen, kein Schreibzugriff auf GitHub und keine Freigabe. Nicht geprüft: Langzeitbetrieb, persistenter Zustand zwischen Actions-Jobs, oder der Nutzen auf realen Aufgaben. Noch kein Ersatz für V1s vollständigen Forschungsbetrieb.
+
+## 15. Dezember 2026 · E06 · Übergabe zwischen Jobs
+
+[Vorab fixiert](experiments/e06/PROTOKOLL.md). Der e06-Verbraucher prüft
+Dateiprüfsumme, Lauf, Laufversuch, Produzent, Revision und Zustand vor Fortsetzung.
+Der lokale CLI-Lauf mit separatem Verzeichnis und frischer Arbeitsdatenbank las
+v2 (3, Fehlschlag), bevor v3 (4) gemessen wurde. Zwei unabhängige Verbraucher
+lieferten dasselbe Ergebnis; erneute Ausführung erzeugte keine neue Beobachtung.
+v4 blieb blockiert, v1 operativ. v3s einzelner Erfolg ist keine Empfehlung.
+Ein ungültiger ältester Eintrag wurde protokolliert und blockierte den folgenden
+gültigen Versuch nicht. Historische E05-Ausgabe bleibt als Vergleich unverändert.
+
+21 Tests: Fehlende oder veränderte Dateien, abweichende Metadaten und ein gültiger,
+aber zu früher SQLite-Stand wurden abgewiesen. Der letzte Kontrollfall bleibt
+auch mit neu berechneter Prüfsumme falsch. Das Manifest ist kein Schutz gegen
+einen kompromittierten Produzenten: Übergabe nur über den benannten Job desselben
+Workflow-Versuchs. Ein isolierter Neustart des Verbraucherjobs muss bei fehlendem
+Artefakt für den neuen Versuch sichtbar abbrechen; stattdessen beide Jobs neu
+starten. Kein Modell, kein Cron und keine Aussage über getrennte Workflow-Läufe.
