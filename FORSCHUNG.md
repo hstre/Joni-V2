@@ -108,3 +108,31 @@ einen kompromittierten Produzenten: Übergabe nur über den benannten Job dessel
 Workflow-Versuchs. Ein isolierter Neustart des Verbraucherjobs muss bei fehlendem
 Artefakt für den neuen Versuch sichtbar abbrechen; stattdessen beide Jobs neu
 starten. Kein Modell, kein Cron und keine Aussage über getrennte Workflow-Läufe.
+
+## 16. Dezember 2026 · E07a · Nur den Verbraucherjob wiederholen
+
+Der [Versuchsplan](experiments/e07/PROTOKOLL.md) wurde vorher als eigener
+Commit fixiert. Der Verbraucher ermittelt den Erzeugungsversuch aus den
+Job-Ausgaben des Produzenten statt aus seinem eigenen Wiederholungszähler.
+Fehlende oder inkonsistente Angaben stoppen den Job vor dem Download.
+Workflow-Rechte bleiben unverändert.
+
+Befund: Im [realen Actions-Lauf](https://github.com/hstre/Joni-V2/actions/runs/49766748081)
+war der erste Versuch grün. Anschließend wurde nur der Verbraucher zur
+Wiederholung angefordert. Das [Jobprotokoll](https://github.com/hstre/Joni-V2/actions/runs/49766748081/job/153315230050)
+zeigte dieselbe Lauf-ID, Produzent 1 und Verbraucher 2. v2s Fehlschlag
+war vor Ausführung sichtbar, v3 wurde danach als Fixture-Erfolg gemessen.
+Genau zwei Beobachtungen, v4 blockiert, v1 unverändert operativ; ein weiterer
+lokaler Zyklus fügte nichts hinzu. Die E06-Auswahl nach eigener Attempt-Nummer
+hätte für diesen Wiederholungsfall einen anderen Namen berechnet; das wurde
+per Namensvergleich geprüft, nicht durch eine zweite reale Fehlersimulation.
+21 lokale Tests bestanden; zusätzliche lokale Shell-Kontrollen verwarfen
+falschen Versuch, falsche Lauf-ID und fehlende Identität vor Download.
+
+Separater lokaler Vorversuch für E07b: Ein frischer Prozess mit symbolischer
+Lauf-ID 56 konnte die Daten aus Lauf 55 fortsetzen, wenn ihm 55 als expliziter
+Vorgänger übergeben wurde. Der gültige ältere Stand 54, die eigene Lauf-ID 56
+als angeblicher Vorgänger und der fehlende Snapshot wurden ohne neue DB
+zurückgewiesen. Das testet keine Übertragung aus einem anderen Actions-Lauf.
+Noch offen: autoritativer Vorgänger, dauerhafte Veröffentlichung nach Absturz
+und konkurrierende Nachfolger. Kein Zeitplan, kein LLM und keine Freigabe.
