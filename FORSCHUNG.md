@@ -136,3 +136,26 @@ als angeblicher Vorgänger und der fehlende Snapshot wurden ohne neue DB
 zurückgewiesen. Das testet keine Übertragung aus einem anderen Actions-Lauf.
 Noch offen: autoritativer Vorgänger, dauerhafte Veröffentlichung nach Absturz
 und konkurrierende Nachfolger. Kein Zeitplan, kein LLM und keine Freigabe.
+
+## 17. Dezember 2026 · E07b/c · Exakter Vorgänger und ein dauerhafter Nachfolger
+
+[Versuchsplan](experiments/e07bc/PROTOKOLL.md) vor Ausführung per Git fixiert.
+Reproduzierbar mit `python3 -m unittest -v test_e07`.
+
+| Kontrolle | Lokaler Befund |
+| --- | --- |
+| Exaktes Artefakt fehlt, neueres sichtbar | Abbruch mit erwarteter Identität und letzter Sequenz |
+| Wiederherstellung | Nur bei identischen Bytes aus expliziter Ersatzablage |
+| Zwei Prozesse auf demselben Vorgänger | Ein Commit, ein Konflikt (6 von 6 Durchläufen) |
+| Kontrollarm ohne Vorgängervergleich | Zweiter Schreiber überschreibt ersten |
+| Prozessabbruch vor Commit | Alter Stand bleibt; Wiederholung muss erneut schreiben |
+| Prozessabbruch nach Commit | Neuer Stand bleibt; erneute identische Publikation erzeugt keinen weiteren Eintrag |
+
+27 lokale Tests bestanden. Das SQLite-Experiment speichert Zeiger und
+Nutzdaten gemeinsam in einem Append-only-Protokoll; fehlender Zustand
+wird nicht implizit initialisiert. Der Artefakt-Katalog ist ein Testmodell,
+kein GitHub-Download; die konfigurierten Kopien wurden nicht remote geprüft.
+Gemessen ist höchstens eine autoritative lokale Publikation pro Vorgänger,
+nicht eine einmalige Ausführung der Forschungsarbeit. Das Labor prüft
+auch keine Freigabe und keine fachliche Gültigkeit eines Kandidaten.
+Kein laufübergreifender GitHub-Dienst, kein zusätzlicher Zugriff, kein Zeitplan.
