@@ -159,3 +159,28 @@ Gemessen ist höchstens eine autoritative lokale Publikation pro Vorgänger,
 nicht eine einmalige Ausführung der Forschungsarbeit. Das Labor prüft
 auch keine Freigabe und keine fachliche Gültigkeit eines Kandidaten.
 Kein laufübergreifender GitHub-Dienst, kein zusätzlicher Zugriff, kein Zeitplan.
+
+## 18. Dezember 2026 · E07d · Artefakt-Identität am API-Rand
+
+[Versuchsplan](experiments/e07d/PROTOKOLL.md) vor Implementierung als
+eigener lokaler Git-Commit fixiert. Reproduzierbar mit
+`python3 experiments/e07d/measure.py`. Der exakte Vergleich akzeptierte
+beide Positivkontrollen und verwarf alle neun Negativkontrollen. Der
+Kontrollarm aus Name und der gerade gelieferten Prüfsumme akzeptierte
+sechs falsche Fälle, darunter dieselben Bytes unter einer anderen
+Artefakt-ID im selben Lauf. Die übrigen 27 lokalen Tests blieben grün.
+
+Reale öffentliche API-Metadaten für Artefakt 16983611423 lieferten
+Lauf 49766748081, Repository 1493361203, Erzeuger-Commit 98e9ebe und
+eine SHA-256-Angabe; der Archivabruf ohne Anmeldung blieb HTTP 401.
+Der Branchkopf von PR #7 ist inzwischen weitergerückt. Geprüft wurde
+nicht, ob die Angabe mit den heruntergeladenen ZIP-Bytes übereinstimmt.
+Das Labor verarbeitet synthetische ZIPs, keine Live-Archive. Der
+vorgegebene Tupelwert muss außerhalb der Downloadantwort festgelegt
+sein; dieser Test begründet keine dauerhafte Autorität.
+
+Nächster Versuch nach Freigabe: Ein separater, einmaliger lesender
+GitHub-Job gegen einen festgelegten Produzentenlauf. Nur synthetische
+Daten; kein neues Repository-Recht, kein PAT, keine Schreibrechte,
+kein Zeitplan und kein Merge. Bei unzugänglichem oder abweichendem
+Vorgänger sichtbar abbrechen, nicht auf einen neueren Stand ausweichen.
