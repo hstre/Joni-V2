@@ -184,3 +184,31 @@ GitHub-Job gegen einen festgelegten Produzentenlauf. Nur synthetische
 Daten; kein neues Repository-Recht, kein PAT, keine Schreibrechte,
 kein Zeitplan und kein Merge. Bei unzugänglichem oder abweichendem
 Vorgänger sichtbar abbrechen, nicht auf einen neueren Stand ausweichen.
+
+## 19. Dezember 2026 · E08a · Einen passenden Prüfvertrag finden
+
+[Plan](experiments/e08a/PROTOKOLL.md) vor Implementierung lokal fixiert
+(Plan-Datei SHA-256 `75d2fcdc69e16419631eed7c511309cc3450a7f20e8916491b0026faaad84e58`).
+Befund auf zehn vorab festgelegten synthetischen Fällen:
+
+| Auswahlregel | Richtige Fits von 2 | Fehlfits eingeplant von 6 | Ungeklärte eingeplant von 2 |
+| --- | ---: | ---: | ---: |
+| Nur exakte Versionsbindung (ohne Vertragsprüfung) | 1 | 1 | 1 |
+| Nur gleicher Problemtag | 2 | 5 | 2 |
+| Deklarierter Prüfvertrag | 2 | 0 | 0 |
+
+Die beiden ersten Arme sind reduzierte Kontrollen, keine Reproduktion
+des V1-Routers. E05s Versionswächter bleibt für gespeicherte Trials
+unverändert. Der Vertrag entscheidet nur, ob sich ein **neuer** Test
+planen lässt, nicht ob eine Methode besteht. Die alte v2-Prozedur
+ignorierte Null und gab auf [0,2,4] weiterhin 3 statt 2; v3 gab 2.
+27 bestehende Tests bestanden lokal. Wiederholung:
+`python3 experiments/e08a/measure.py` und `python3 -m unittest -q`.
+
+**Grenze / nächster Test:** Kontrolliertes Gleichheitsmodell mit manuell
+gewählten Feldern, kein Nachweis für Synonyme, falsch deklarierte Felder
+oder den tatsächlichen V1-Rückstau. Für den nächsten Schritt an einer
+kleinen V1-Stichprobe erst unabhängig markieren, welche Testanforderungen
+sich aus den vorhandenen Beschreibungen überhaupt eindeutig ableiten
+lassen. Fehlende Angaben kenntlich machen, keine alte Beobachtung neu
+zuordnen. Kein Modell, keine neue Automatik, keine Rechteänderung.
