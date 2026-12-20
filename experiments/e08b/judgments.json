@@ -1,0 +1,86 @@
+[
+  [
+    "chunk-000005.jsonl:453",
+    "ambiguous",
+    "ambiguous",
+    "missing",
+    "Sequenzaufgaben und bessere Längengeneralisierung benannt, aber kein ausführbarer Input oder Sollwert."
+  ],
+  [
+    "chunk-000001.jsonl:1345",
+    "ambiguous",
+    "missing",
+    "missing",
+    "Ein neues Problem bleibt untypisiert; die Perspektive liefert kein Sollkriterium."
+  ],
+  [
+    "chunk-000022.jsonl:1926",
+    "excluded",
+    "excluded",
+    "excluded",
+    "Anwendungsbereich nicht im gewählten harmlosen Auswertungsscope; Zusammenfassung nicht ausgewertet."
+  ],
+  [
+    "chunk-000001.jsonl:1834",
+    "ambiguous",
+    "missing",
+    "missing",
+    "Ein neues Problem bleibt untypisiert; kein erwartetes Ergebnis."
+  ],
+  [
+    "chunk-000010.jsonl:1799",
+    "excluded",
+    "excluded",
+    "excluded",
+    "Sicherheitsbereich; Zusammenfassung nicht ausgewertet."
+  ],
+  [
+    "chunk-000002.jsonl:1444",
+    "ambiguous",
+    "ambiguous",
+    "missing",
+    "Gattung und Modellierungsziel erkennbar, keine Testinstanz oder Bewertungsregel."
+  ],
+  [
+    "chunk-000017.jsonl:1130",
+    "ambiguous",
+    "ambiguous",
+    "missing",
+    "Hydrologischer Kontext und bessere Merkmalsextraktion ohne Eingabeschema oder Messregel."
+  ],
+  [
+    "chunk-000011.jsonl:718",
+    "ambiguous",
+    "ambiguous",
+    "missing",
+    "Fragen und Evidenz thematisch genannt, aber ohne genaues Eingabeformat und erwartete Zuordnung."
+  ],
+  [
+    "chunk-000021.jsonl:1923",
+    "ambiguous",
+    "ambiguous",
+    "missing",
+    "Aufgabenaufwand ist das Thema, nicht operationalisierte Referenzklasse oder Erwartung."
+  ],
+  [
+    "chunk-000017.jsonl:463",
+    "ambiguous",
+    "missing",
+    "missing",
+    "Allgemeine Merkmalsräume; kein Sollresultat für das angebotene Verfahren."
+  ],
+  [
+    "chunk-000002.jsonl:1954",
+    "missing",
+    "ambiguous",
+    "missing",
+    "Unterrichtsthema, kein Input einer ausführbaren Methode und kein Maß für Wirksamkeit."
+  ],
+  [
+    "chunk-000019.jsonl:1491",
+    "present",
+    "ambiguous",
+    "missing",
+    "Titel nennt Eingabeformat und Layout; Titel und Auszug benennen nicht eindeutig dieselbe Zielrepräsentation."
+  ]
+]

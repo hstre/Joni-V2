@@ -212,3 +212,41 @@ kleinen V1-Stichprobe erst unabhängig markieren, welche Testanforderungen
 sich aus den vorhandenen Beschreibungen überhaupt eindeutig ableiten
 lassen. Fehlende Angaben kenntlich machen, keine alte Beobachtung neu
 zuordnen. Kein Modell, keine neue Automatik, keine Rechteänderung.
+
+## 20. Dezember 2026 · E08b · Welche Prüfverträge stehen schon in V1?
+
+[Plan](experiments/e08b/PROTOKOLL.md) vor Textsichtung lokal fixiert
+(`545548c732bc85b3a3facd5df7cfeb14c94ee449`, Plan-SHA-256
+`8092480cc11bb6b7cb281ab4695124c7486210d079f69e5682f7a42d767b1c56`).
+Aus 363 historischen Einreichungszeilen wurden die zwölf nach der eingefrorenen
+Koordinatenregel ausgewählt. Zwei wegen Themenumfang nicht weiter gelesen;
+kein Nachrücken. Es handelt sich nicht um 363 eindeutige oder am Ende aktive Methoden.
+
+| Feld | Vorhanden | Mehrdeutig | Fehlt |
+| --- | ---: | ---: | ---: |
+| Eingabestruktur | 1 | 8 | 1 |
+| Prüffähiges Soll | 0 | 7 | 3 |
+| Geltungsgrenze | 0 | 0 | 10 |
+
+Alle zehn bewerteten Einreichungen hätten den schwachen Filter für nichtleeren
+Namen und Text passiert; keine lieferte alle drei Felder. Bei allen zwölf
+waren die gespeicherten `steps` leer. Vorab-Kontrollen manuell:
+Ganzzahlsumme mit Leerlistenregel I/O/B sichtbar; Sortierkontrolle I/O
+sichtbar ohne ausdrücklich spezifizierte Grenze; vager Text ohne sichtbares Feld.
+Keine Bewertungen außerhalb der Beschreibungen (insbesondere keine Origin-Links
+gelesen). Identische Metadatenwerte sind kein Beleg dafür, dass die referenzierten
+Verfahren unbrauchbar sind. Einzelkodierung, keine unabhängige Übereinstimmung
+und keine repräsentative Schätzung für V1. Kein Nachweis, dass sich ein
+automatischer Matcher allein durch einen Pflichtfeldfilter verbessern lässt.
+
+Reproduktion der Stichprobe und der Aggregation:
+`python3 experiments/e08b/sample.py /PFAD/ZU/JONI-V1`,
+`python3 experiments/e08b/measure.py /PFAD/ZU/JONI-V1`.
+Die Aggregation verwendet die dokumentierte Handkodierung, nicht
+Semantik-Auswertung durch Software. `python3 -m unittest -q`: 27/27 bestanden.
+V1, Queue, Rechte, Workflows und Modelle unverändert.
+
+Nächster Versuch: Für eine getrennt fixierte Teilstichprobe den Mehrwert
+explizit versionierter Dokumentation gegenüber Kurztext prüfen, inklusive
+eines absichtlich unpassenden Dokuments. Ein gewonnener Vertrag bleibt Plan,
+nicht Bewertung oder nachträgliche Zuordnung einer alten Beobachtung.
