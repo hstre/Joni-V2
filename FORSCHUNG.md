@@ -250,3 +250,7 @@ Nächster Versuch: Für eine getrennt fixierte Teilstichprobe den Mehrwert
 explizit versionierter Dokumentation gegenüber Kurztext prüfen, inklusive
 eines absichtlich unpassenden Dokuments. Ein gewonnener Vertrag bleibt Plan,
 nicht Bewertung oder nachträgliche Zuordnung einer alten Beobachtung.
+
+## 21. Dezember 2026 · E08c · Versionierte Originalverweise
+
+[Vorabplan](experiments/e08c/PROTOKOLL.md) · [Befund](experiments/e08c/BEFUND.md). Aus der festen V1-Teilstichprobe waren zwei versionierte Originaleinträge im Suchindex beurteilbar. In den sichtbaren Ausschnitten kein Zuwachs: 0/2 vollständige Prüfverträge und 1/6 explizite Felder in beiden Armen. Ein Original nicht zugänglich, zwei Archive nicht gelesen. Nächster Schritt: exakt versionierte Layout-Dokumentation im Archiv lesen, nicht ausführen. Kein Betriebs- oder Queue-Eingriff.
